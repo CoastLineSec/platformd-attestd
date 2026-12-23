@@ -30,7 +30,7 @@ jobs:
           pacman -Sy --noconfirm --needed archlinux-keyring
           pacman -Syu --noconfirm --needed \
             git base-devel meson ninja pkgconf systemd curl gtk4 python openssl \
-            libxslt docbook-xml docbook-xsl shellcheck actionlint
+            libxml2 libxslt docbook-xml docbook-xsl python-markdown-it-py shellcheck actionlint
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,6 +41,8 @@ jobs:
           git -C "$GITHUB_WORKSPACE" -c safe.directory="$GITHUB_WORKSPACE" diff --check
           actionlint .github/workflows/ci.yml
           shellcheck .github/scripts/check-installed.sh
+          xmllint --nonet --noout --valid man/*.xml
+          python3 -I .github/scripts/check-docs.py
 
       - name: Build and test packages
         run: |
