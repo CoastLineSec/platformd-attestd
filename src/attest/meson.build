@@ -32,7 +32,7 @@ test_attestctl = executable(
         'attestctl.c',
         'test-attestctl.c',
         dependencies : libsystemd,
-        link_args : ['-Wl,--wrap=sd_varlink_get_peer_uid'],
+        link_args : ['-Wl,--wrap=sd_varlink_get_peer_uid', '-Wl,--wrap=sd_varlink_bind_reply'],
 )
 test('attestctl-wire', python, args : ['-I', '-B', files('test-attestctl.py'), test_attestctl, attestctl])
 

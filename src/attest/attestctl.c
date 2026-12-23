@@ -84,6 +84,9 @@ static int read_resource(const char *socket_path, const char *profile) {
                 return r;
         if (peer != 0)
                 return -EACCES;
+        r = sd_varlink_set_input_sensitive(link);
+        if (r < 0)
+                return r;
         r = sd_varlink_set_relative_timeout(link, ATTEST_TIMEOUT_USEC + 10000000);
         if (r < 0)
                 return r;
