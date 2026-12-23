@@ -1,3 +1,9 @@
+platformd-attestd (0.1.1) trixie; urgency=medium
+
+  * Mark protected read replies as sensitive in attestctl.
+
+ -- CoastLineSec <coastlinesec@penguinmail.com>  Wed, 23 Dec 2026 05:36:39 +0000
+
 platformd-attestd (0.1.0) UNRELEASED; urgency=medium
 
   * Package the attestation broker and optional document viewer separately.

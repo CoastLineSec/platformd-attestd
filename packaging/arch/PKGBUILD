@@ -2,7 +2,7 @@
 
 pkgbase=platformd-attestd
 pkgname=(platformd-attestd platformd-attestd-viewer)
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Broker application-requested platform attestation'
 arch=(x86_64)
