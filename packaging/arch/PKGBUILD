@@ -26,6 +26,8 @@ check() {
 }
 
 package_platformd-attestd() {
+        local icons="$pkgdir/usr/share/icons"
+
         optdepends=(
                 'platformd-verifyd: required for presence verification'
                 'platformd-trustd: required for TPM evidence'
@@ -34,8 +36,10 @@ package_platformd-attestd() {
 
         meson install -C "$srcdir/build" --no-rebuild --destdir "$pkgdir"
         rm -- "$pkgdir/usr/bin/platformd-attest-viewer" \
-                "$pkgdir/usr/share/applications/io.platformd.AttestViewer.desktop"
-        rmdir -- "$pkgdir/usr/share/applications"
+                "$pkgdir/usr/share/applications/io.platformd.AttestViewer.desktop" \
+                "$icons/hicolor/512x512/apps/io.platformd.AttestViewer.png"
+        rmdir -- "$pkgdir/usr/share/applications" \
+                "$icons/hicolor/512x512/apps" "$icons/hicolor/512x512" "$icons/hicolor" "$icons"
 }
 
 package_platformd-attestd-viewer() {
@@ -46,4 +50,6 @@ package_platformd-attestd-viewer() {
                 "$pkgdir/usr/bin/platformd-attest-viewer"
         install -Dm644 "$srcdir/$pkgbase-$pkgver/src/viewer/io.platformd.AttestViewer.desktop" \
                 "$pkgdir/usr/share/applications/io.platformd.AttestViewer.desktop"
+        install -Dm644 "$srcdir/$pkgbase-$pkgver/src/viewer/io.platformd.AttestViewer.png" \
+                "$pkgdir/usr/share/icons/hicolor/512x512/apps/io.platformd.AttestViewer.png"
 }

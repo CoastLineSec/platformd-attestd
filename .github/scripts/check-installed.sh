@@ -7,6 +7,7 @@ set -euo pipefail
 socket=platformd-attestd.socket
 unit_dir=/usr/lib/systemd/system
 desktop=/usr/share/applications/io.platformd.AttestViewer.desktop
+icon=/usr/share/icons/hicolor/512x512/apps/io.platformd.AttestViewer.png
 viewer=/usr/bin/platformd-attest-viewer
 
 absent() {
@@ -41,8 +42,11 @@ fi
 if [[ $1 == viewer ]]; then
         test -x "$viewer"
         desktop-file-validate "$desktop"
+        grep -Fx 'Icon=io.platformd.AttestViewer' "$desktop"
+        test -s "$icon"
         "$viewer" --help >/dev/null
 else
         absent "$viewer"
         absent "$desktop"
+        absent "$icon"
 fi

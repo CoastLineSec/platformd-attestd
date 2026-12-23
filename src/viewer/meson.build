@@ -14,6 +14,7 @@ executable(
         install : true,
 )
 install_data('io.platformd.AttestViewer.desktop', install_dir : get_option('datadir') / 'applications')
+install_data('io.platformd.AttestViewer.png', install_dir : get_option('datadir') / 'icons/hicolor/512x512/apps')
 
 test_read = executable(
         'test-viewer-read',

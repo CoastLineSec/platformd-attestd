@@ -166,6 +166,7 @@ static void on_activate(GtkApplication *application, gpointer userdata) {
         }
 
         viewer->window = GTK_WINDOW(gtk_application_window_new(application));
+        gtk_window_set_icon_name(viewer->window, g_application_get_application_id(G_APPLICATION(application)));
         gtk_window_set_title(viewer->window, "Protected Document Viewer");
         gtk_window_set_default_size(viewer->window, 600, 420);
         g_signal_connect(viewer->window, "close-request", G_CALLBACK(on_close), viewer);
