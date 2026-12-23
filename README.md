@@ -36,7 +36,8 @@ accepts the `protected-read` profile on the local Varlink socket.
 
 The optional `platformd-attest-viewer` opens the same resource as a plain text document.
 
-See `platformd-attestd(8)` for verifier configuration and evidence disclosure.
+See [platformd-attestd(8)](man/platformd-attestd.xml) for verifier configuration
+and [Protected Reads](docs/protected-reads.md) for the application interface.
 
 ## License
 

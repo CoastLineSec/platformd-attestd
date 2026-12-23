@@ -1,0 +1,38 @@
+platformd-attestd NEWS
+======================
+
+CHANGES WITH 0.1.1:
+
+        * attestctl now marks incoming Varlink messages as sensitive when
+          reading a protected document, as the graphical viewer already
+          does. The document is still written to standard output.
+
+CHANGES WITH 0.1.0:
+
+        * Introduce platformd-attestd, a socket-activated broker for
+          application-requested platform attestation. The local Varlink
+          interface io.platformd.Attest provides the protected-read profile.
+          Requests are restricted to the configured UID in an eligible local
+          logind session. The broker does not establish application identity.
+
+        * The broker obtains a challenge from an administrator-configured
+          verifier over mutually authenticated TLS 1.3 with server public-key
+          pinning. platformd-verifyd performs contextual PAM verification and
+          platformd-trustd provides matching TPM attestation evidence. The
+          PAM result remains root-declared. The relying service authorizes
+          the read; the local application receives the resource, not the
+          attestation evidence.
+
+        * The device must be enrolled with the verifier. The administrator
+          must set AllowRetainedHistory=yes to permit disclosure of the
+          global retained runtime history to that verifier. Installation
+          does not enable the socket or configure a verifier. See
+          platformd-attestd(8) for configuration.
+
+        * attestctl read writes the authorized resource to standard output.
+          The optional GTK 4 viewer displays UTF-8 plain text without saving
+          it to disk. Cancelling the request or closing the window disconnects
+          the viewer from the broker.
+
+        * Separate broker and viewer packages are provided for Arch Linux
+          (x86-64) and Debian 13 (amd64). The broker does not require GTK 4.

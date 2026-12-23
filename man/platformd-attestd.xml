@@ -40,7 +40,8 @@
     <title>Description</title>
 
     <para>The socket activates a broker instance for each connection. The
-    caller must be the configured UID in an eligible local logind session.
+    caller must have the configured UID and an active local X11 or Wayland
+    user session which logind reports as unlocked.
     The broker obtains a challenge from the configured verifier, requests
     contextual PAM verification through platformd-verifyd, and sends matching
     TPM evidence from platformd-trustd to the verifier. The relying service
@@ -51,9 +52,11 @@
     at <filename>/run/platformd-attestd/io.platformd.Attest</filename>.
     <function>Read</function> requires <constant>more</constant> and accepts the
     <literal>protected-read</literal> profile. Intermediate replies convey
-    informational verification messages. The final result contains the resource
-    or an error. <command>attestctl read</command> writes the resource to standard
-    output and verification messages to standard error.</para>
+    informational verification messages. Each connection accepts one request.
+    The request times out after 100 seconds, including time spent suspended.
+    The final reply contains a non-empty resource of at most 1 MiB before
+    Base64 encoding, or an error. <command>attestctl read</command> writes the
+    resource to standard output and verification messages to standard error.</para>
 
     <para>The optional <command>platformd-attest-viewer</command> requests the
     same profile when a document is opened. It renders the authorized result as
@@ -70,9 +73,15 @@
     credentials. After configuring the socket group, enable the socket with
     <command>systemctl enable --now platformd-attestd.socket</command>.</para>
 
-    <para><filename>/etc/platformd/attestd.conf</filename> must be owned by root
-    and readable only by root. Configure one <literal>[Verifier]</literal>
-    section with these settings:</para>
+    <para><filename>/etc/platformd/attestd.conf</filename> and the PEM files
+    must be regular files. The files and their parent directories must be
+    owned by root and must not be writable by group or others. Symbolic links
+    are not followed. The configuration file and private key must grant no
+    permissions to group or others.</para>
+
+    <para>The configuration file contains one <literal>[Verifier]</literal>
+    section. Specify each of the following settings exactly once. Unknown
+    settings invalidate the profile.</para>
 
     <variablelist>
       <varlistentry>
@@ -83,17 +92,25 @@
       </varlistentry>
       <varlistentry>
         <term><varname>URL=</varname></term>
+        <listitem><para>Absolute HTTPS URL of the verifier. The challenge and
+        completion use the same TLS connection.</para></listitem>
+      </varlistentry>
+      <varlistentry>
         <term><varname>Audience=</varname></term>
-        <listitem><para>Absolute HTTPS endpoint and exact audience accepted
-        from that verifier. The challenge and completion use one TLS
-        connection.</para></listitem>
+        <listitem><para>The audience must start with <literal>https://</literal>
+        followed by at least one character. It may contain up to 256 printable
+        ASCII characters, excluding spaces. The value must match the audience
+        in the challenge exactly.</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><varname>AttestationKey=</varname></term>
+        <listitem><para>SHA-256 identifier of the enrolled attestation key,
+        as 64 lower-case hexadecimal digits.</para></listitem>
+      </varlistentry>
+      <varlistentry>
         <term><varname>Label=</varname></term>
-        <listitem><para>Lowercase SHA-256 identifier of the enrolled attestation
-        key and a printable verifier label used for the verification
-        request.</para></listitem>
+        <listitem><para>Verifier name used in the verification request.
+        Takes 1 to 160 printable ASCII characters, including spaces.</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><varname>CAFile=</varname></term>
