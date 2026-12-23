@@ -1,3 +1,5 @@
+![platformd](docs/platformd-logo.png)
+
 # platformd-attestd
 
 platformd-attestd is an optional broker for application-requested platform
