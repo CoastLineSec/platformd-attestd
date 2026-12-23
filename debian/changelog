@@ -1,3 +1,9 @@
+platformd-attestd (0.1.2) trixie; urgency=medium
+
+  * Install the application icon with the document viewer.
+
+ -- CoastLineSec <coastlinesec@penguinmail.com>  Wed, 23 Dec 2026 06:38:45 +0000
+
 platformd-attestd (0.1.1) trixie; urgency=medium
 
   * Mark protected read replies as sensitive in attestctl.

@@ -1,6 +1,16 @@
 platformd-attestd NEWS
 ======================
 
+CHANGES WITH 0.1.2:
+
+        * The optional document viewer now uses the platformd icon for its
+          desktop entry and application window. The icon is installed with
+          the viewer, not with the broker.
+
+        * The documentation now describes the protected read protocol, the
+          requirements for verifier profiles and the limits on request
+          duration and resource size.
+
 CHANGES WITH 0.1.1:
 
         * attestctl now marks incoming Varlink messages as sensitive when
